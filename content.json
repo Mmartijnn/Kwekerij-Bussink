@@ -227,6 +227,29 @@
         "titel": "Potterie",
         "tekst": "Ruime keuze in zowel binnen als buitenpotterie"
       }
+    ],
+    "contact.uren": [
+      {
+        "tekst": "❀December 2026 geopend:"
+      },
+      {
+        "tekst": "Maandag: gesloten"
+      },
+      {
+        "tekst": "Dinsdag: gesloten"
+      },
+      {
+        "tekst": "Woensdag 9:00 tot 17:00 uur"
+      },
+      {
+        "tekst": "Donderdag 9:00 tot 17:00 uur"
+      },
+      {
+        "tekst": "Vrijdag 9.00 tot 17:00 uur"
+      },
+      {
+        "tekst": "Zaterdag 9.00 tot 16:00 uur"
+      }
     ]
   }
 }
