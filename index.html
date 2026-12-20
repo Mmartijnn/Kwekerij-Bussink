@@ -9,13 +9,12 @@
         content="Glastuinbouwbedrijf en tuincentrum aan het Apeldoorns Kanaal. Planten uit eigen kwekerij, duurzaam geteeld (MPS-A).">
     <link rel="icon" href="images/favicon.ico">
     <link rel="stylesheet" href="css/normalize.css">
-    <!-- <link rel="stylesheet" href="css/style.css"> -->
-    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.fotosKlaar)document.documentElement.classList.remove('js')},3000)</script><link rel="stylesheet" href="css/style.css">
+    <script>document.documentElement.classList.add('js'); setTimeout(function () {if (!window.fotosKlaar) document.documentElement.classList.remove('js')}, 3000)</script>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
 
-    <!-- MENU: staat op elke pagina; pas je hier iets aan, doe het dan op alle pagina's -->
+<body>
     <header class="site-header">
         <div class="container nav-wrap">
             <a href="./" class="logo"><img src="images/logokb.png" alt="Kwekerij Bussink"></a>
@@ -37,26 +36,33 @@
     <main>
         <div class="container">
 
-            <!-- HERO -->
             <section class="card hero" data-section="Bovenaan de pagina">
                 <div>
                     <h1 data-key="home.titel" data-label="Titel">Welkom bij Kwekerij Bussink</h1>
                     <div data-key="home.ondertitel" data-label="Korte tekst onder de titel" data-type="paragraphs">
-                        <p>Bij ons vindt u een uitgebreid assortiment planten uit eigen kwekerijen. Alles wordt op een
-                            duurzame wijze geteeld.</p>
+                        <p>Laatste verkoopweek voor kerst nog snel even een plant scoren?
+                            <br>Openingstijden kerstweek:
+                            <br>Maandag 10.00 tot 16.00 uur 
+                            <br>Dinsdag 10.00 tot 16.00 uur 
+                            <br>Woensdag 9.00 tot 16.00 uur 
+                            <br>Donderdag 9.00 tot 16.00 uur</p>
                     </div>
                     <div class="actions">
                         <a class="btn" href="winkel">Bekijk de winkel</a>
                         <a class="btn btn-ghost" href="contact">Openingstijden &amp; route</a>
                     </div>
                 </div>
+
                 <div class="hero-photo">
                     <img data-key="home.foto" data-label="Grote foto" src="images/kerstbomen3.avif"
-                        alt="Planten in de verkoophal van Kwekerij Bussink">
+                        alt="Planten in de verkoophal van Kwekerij Bussink" fetchpriority="high" decoding="async">
+                    <div class="caption">
+                        <h3 data-key="home.foto.titel" data-label="Tekst in de foto (groot)"></h3>
+                        <p data-key="home.foto.tekst" data-label="Tekst in de foto (klein)">Aangepaste openingstijden met kerst</p>
+                    </div>
                 </div>
             </section>
 
-            <!-- DRIE PUNTEN -->
             <section class="card features" aria-label="Waarom Kwekerij Bussink"
                 data-section="Drie punten onder de foto">
                 <article class="feature">
@@ -75,7 +81,7 @@
                     </svg>
                     <h2 data-key="home.punt2.titel" data-label="Punt 2 – titel">Duurzaam geteeld</h2>
                     <p data-key="home.punt2.tekst" data-label="Punt 2 – tekst">Met de grootste zorg voor natuur en
-                        milieu. Daarvoor zijn wij MPS-A gecertificeerd.</p>
+                        milieu. Daarvoor zijn wij MPS gecertificeerd.</p>
                 </article>
                 <article class="feature">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -87,33 +93,32 @@
                 </article>
             </section>
 
-            <!-- INTRO -->
             <section class="card split" data-section="Tekst &quot;Wij houden van planten&quot;">
                 <div class="prose">
                     <h2 data-key="home.intro.titel" data-label="Titel">Wij houden van planten</h2>
                     <div data-key="home.intro.tekst" data-label="Tekst (lege regel = nieuwe alinea)"
                         data-type="paragraphs">
-                        <p>Ons glastuinbouwbedrijf is gelegen binnen de gemeente Apeldoorn aan het mooie Apeldoorns Kanaal. Met ons tuincentrum onderscheiden wij ons van reguliere tuincentra omdat wij beide, zowel de productie als de verkoop aan de particuliere markt, in eigen beheer uitvoeren. Onze producten worden geproduceerd op een duurzame manier, met de grootste zorg voor natuur en milieu. Hiervoor zijn wij MPS-A gecertificeerd. U bent van harte welkom in onze verkoophal.
+                        <p>Ons glastuinbouwbedrijf is gelegen binnen de gemeente Apeldoorn aan het mooie Apeldoorns Kanaal. Met ons tuincentrum onderscheiden wij ons van reguliere tuincentra omdat wij beide, zowel de productie als de verkoop aan de particuliere markt, in eigen beheer uitvoeren. Onze producten worden geproduceerd op een duurzame manier, met de grootste zorg voor natuur en milieu. Hiervoor zijn wij MPS gecertificeerd. U bent van harte welkom in onze verkoophal.
                         </p>
                         <p>Bij onze kwekerij draait alles om kwaliteit, vakmanschap en liefde voor groen. Met jarenlange ervaring kweken wij sterke, gezonde planten die met zorg worden opgekweekt. Of u nu op zoek bent naar tuinplanten, vaste planten, sierheesters of seizoensproducten, bij ons bent u aan het juiste adres. Wij geloven dat een mooie tuin begint bij een gezonde plant. Daarom besteden wij dagelijks veel aandacht aan de verzorging, groei en kwaliteit van ons assortiment. Dankzij onze passie voor het vak en oog voor detail leveren wij planten waar u jarenlang plezier van heeft.</p>
-                        <p>Jullie zijn van harte welkom. Kijk gerust rond en vindt de plant die bij u past. Wij helpen u graag om uw tuin tot leven te brengen.</p>
+                        <p>Jullie zijn van harte welkom. Kijk gerust rond en vind de plant die bij u past. Wij helpen u graag om uw tuin tot leven te brengen.</p>
                     </div>
                 </div>
                 <div class="collage">
-                    <img data-key="home.collage1" data-label="Foto links" src="images/29.jpg"
+                    <img data-key="home.collage1" data-label="Foto links" src="images/52.jpg"
                         alt="Kassen van Kwekerij Bussink" loading="lazy">
-                    <img data-key="home.collage2" data-label="Foto rechts" src="images/31.JPG" alt="Planten in de kas"
+                    <img data-key="home.collage2" data-label="Foto rechts" src="images/80.JPG" alt="Planten in de kas"
                         loading="lazy">
                 </div>
             </section>
         </div>
-    </main>
+    </main> 
 
     <footer class="site-footer">
         <div class="container footer-content">
             <p>© <span data-year>2026</span> Kwekerij Bussink</p>
             <div>
-                <P>| Kanaal Zuid 250 Lieren</P>
+                <p>| Kanaal Zuid 250 Lieren</p>
             </div>
         </div>
     </footer>
