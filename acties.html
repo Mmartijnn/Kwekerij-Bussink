@@ -1,85 +1,165 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Beheer – Kwekerij Bussink</title>
+    <title>Foto's & Acties – Kwekerij Bussink</title>
+    <meta name="description" content="Actuele acties en spaaracties van Kwekerij Bussink.">
     <link rel="icon" href="images/favicon.ico">
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <!-- <link rel="stylesheet" href="css/style.css"> -->
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.fotosKlaar)document.documentElement.classList.remove('js')},3000)</script><link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <!-- 1. INLOGGEN -->
-    <main id="screen-login" class="auth" hidden>
-        <form class="panel" id="form-login">
-            <img class="auth-logo" src="images/logokb.png" alt="Kwekerij Bussink">
-            <h1>Beheer</h1>
-            <p class="hint">Log in om teksten en foto's van de website aan te passen.</p>
-            <label for="login-password">Wachtwoord</label>
-            <input id="login-password" type="password" autocomplete="current-password" required>
-            <p class="error" id="login-error" role="alert" hidden></p>
-            <button class="btn" type="submit">Inloggen</button>
-            <p class="small"><a href="#" id="to-setup">Beheerder? Instellingen wijzigen</a></p>
-        </form>
+    <!-- MENU: staat op elke pagina; pas je hier iets aan, doe het dan op alle pagina's -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="./" class="logo"><img src="images/logokb.png" alt="Kwekerij Bussink"></a>
+            <button class="nav-toggle" type="button" aria-label="Menu openen"
+                aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="Hoofdmenu">
+                <ul>
+                    <li><a href="./">Home</a></li>
+                    <li><a href="winkel">Winkel</a></li>
+                    <li><a href="kwekersadvies">Kwekersadvies</a></li>
+                    <li><a href="acties" aria-current="page">Acties</a></li>
+                    <li><a href="overons">Over ons</a></li>
+                    <li><a href="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- <div class="page-head">
+                <h1 data-key="acties.titel" data-label="Paginatitel">Foto's & Acties</h1>
+            </div> -->
+            <div class="page-head">
+                <h1 class="page-titel" data-key="acties.titel" data-label="Paginatitel">Foto's & Acties</h1>
+            </div>
+
+            <section class="card rijen" data-section="Acties">
+                <div data-list="acties.items" data-label="Acties" data-item-label="Actie">
+                    <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/20260417_101448.jpg"
+                                alt="Hanging baskets" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Hanging baskets</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>Bij ons ontvangt u spaarzegels bij uw aankopen, en bij een volle spaarkaart kunt u een hanging basket uitzoeken t.w.v. € 9,95.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/45.JPG"
+                                alt="Onze winkel van bovenaf" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Vaste planten</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>Vaste planten actie:</p>
+                                <p>12 stuks voor maar € 21,95</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/14.png"
+                                alt="Vaste planten" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Onze winkel van bovenaf</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>U kunt hier ruim parkeren, er is voldoende plek.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/49.jpg"
+                                alt="Producten" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Producten</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>De mooiste producten, rechtstreeks uit onze kassen.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/52.jpg"
+                                alt="Producten" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Meerdere soorten planten</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>Kijk gerust rond!</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/20260816_131821.jpg"
+                                alt="Producten" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Meerjarige planten</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>Winterhard</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/20260730_125837.jpg"
+                                alt="Producten" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Zomerbloeiers</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>Eenjarig</p>
+                            </div>
+                        </div>
+                    </article>
+                       <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/60.jpg"
+                                alt="Producten" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Kamerplanten</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>Mooi voor binnen</p>
+                            </div>
+                        </div>
+                    </article>
+                    </article>
+                       <article class="rij" data-item>
+                        <div class="rij-foto"><img data-field="foto" data-label="Foto" src="images/61.jpg"
+                                alt="Producten" loading="lazy"></div>
+                        <div>
+                            <h2 data-field="titel" data-label="Titel">Potterie</h2>
+                            <div data-field="tekst" data-label="Tekst (lege regel = nieuwe alinea)"
+                                data-type="paragraphs">
+                                <p>Potten om u plant in te zetten</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
     </main>
 
-    <!-- 2. EENMALIG INSTELLEN (door de webbouwer) -->
-    <main id="screen-setup" class="auth" hidden>
-        <form class="panel wide" id="form-setup">
-            <h1>Beheer instellen</h1>
-            <p class="hint">Eenmalig door de beheerder. Het GitHub-token wordt versleuteld met het wachtwoord opgeslagen, zodat de klant alleen dat wachtwoord hoeft te kennen. Zie de README voor het aanmaken van het token.</p>
-
-            <label for="setup-repo">GitHub-repository (gebruikersnaam/repo)</label>
-            <input id="setup-repo" type="text" placeholder="bijv. jansen/kwekerij-bussink" required>
-
-            <label for="setup-branch">Branch</label>
-            <input id="setup-branch" type="text" value="main" required>
-
-            <label for="setup-token">GitHub-token (alleen voor deze repository, Contents: Read and write)</label>
-            <input id="setup-token" type="password" autocomplete="off" placeholder="github_pat_…" required>
-
-            <label for="setup-pw">Nieuw wachtwoord voor de klant (minimaal 12 tekens)</label>
-            <input id="setup-pw" type="password" autocomplete="new-password" minlength="12" required>
-
-            <label for="setup-pw2">Herhaal wachtwoord</label>
-            <input id="setup-pw2" type="password" autocomplete="new-password" minlength="12" required>
-
-            <p class="error" id="setup-error" role="alert" hidden></p>
-            <button class="btn" type="submit">Opslaan</button>
-            <p class="small"><a href="#" id="to-login">Terug naar inloggen</a></p>
-        </form>
-    </main>
-
-    <!-- 3. EDITOR -->
-    <div id="screen-editor" hidden>
-        <header class="bar">
-            <div class="bar-inner">
-                <img src="images/logokb.png" alt="" class="bar-logo">
-                <strong>Beheer</strong>
-                <span class="spacer"></span>
-                <a href="./" target="_blank" rel="noopener">Bekijk de website</a>
-                <button class="link" id="btn-logout" type="button">Uitloggen</button>
-            </div>
-        </header>
-
-        <div class="wrap">
-            <p class="hint">Kies een pagina, pas teksten of foto's aan en klik onderaan op <strong>Opslaan en publiceren</strong>. Na 1 à 2 minuten staat de wijziging online. Met <strong>Enter</strong> begin je een nieuwe regel; in grote tekstvakken maakt een lege regel ertussen een nieuwe alinea. Woorden vet maken: selecteer ze en klik op <strong>B</strong> (of druk Ctrl+B). Er komen dan twee sterretjes (**) om het woord te staan; op de website is het woord vet.</p>
-            <nav class="tabs" id="tabs" aria-label="Pagina's"></nav>
-            <div id="panel"></div>
-        </div>
-
-        <div class="savebar">
-            <div class="bar-inner">
-                <span id="save-status">Geen wijzigingen</span>
-                <span class="spacer"></span>
-                <button class="btn" id="btn-save" type="button" disabled>Opslaan en publiceren</button>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>© <span data-year>2026</span> Kwekerij Bussink</p>
+            <div>
+                <P>| Kanaal Zuid 250 Lieren</P>
             </div>
         </div>
-    </div>
+    </footer>
 
-    <div id="loading" class="loading">Laden…</div>
-
-    <script src="admin.js"></script>
+    <script src="site.js"></script>
 </body>
+
 </html>
