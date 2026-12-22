@@ -1,5 +1,14 @@
 /* ==========================================================================
-admin pagina
+   KWEKERIJ BUSSINK – beheerpagina (admin.html)
+
+   Werking in het kort:
+   - De site staat op GitHub Pages (geen server). Deze pagina schrijft
+     wijzigingen rechtstreeks naar de GitHub-repository via de GitHub API.
+   - "Inloggen" = wachtwoord invullen. Daarmee wordt in de browser het
+     (versleutelde) GitHub-token uit admin-config.json ontsleuteld.
+   - Alles wat bewerkbaar is, wordt automatisch uit de HTML-pagina's gelezen
+     (elementen met data-key / data-list). Wijzigingen komen in content.json,
+     nieuwe foto's in images/uploads/. Alles gaat in één commit.
    ========================================================================== */
 (function () {
     'use strict';
@@ -77,7 +86,7 @@ admin pagina
         return deriveKey(password, b64.dec(cfg.salt)).then(function (key) {
             return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64.dec(cfg.iv) }, key, b64.dec(cfg.data));
         }).then(function (buf) { return new TextDecoder().decode(buf); });
-    } 
+    }
 
     /* ---------------------------------------------------------------- */
     /* GitHub API                                                       */
@@ -196,14 +205,21 @@ admin pagina
     /* ---------------------------------------------------------------- */
     var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
     function typeOf(el) { return el.dataset.type || (el.tagName === 'IMG' ? 'image' : 'text'); }
+    // Leest tekst uit de HTML. Alleen een <br> telt als Enter; regels die in de HTML-bron zijn afgebroken niet.
+    function leesTekst(el) {
+        var kopie = el.cloneNode(true);
+        kopie.querySelectorAll('br').forEach(function (br) { br.replaceWith('\u0001'); });
+        kopie.querySelectorAll('strong, b').forEach(function (v) { v.replaceWith('**' + v.textContent + '**'); });
+        return kopie.textContent.replace(/\s+/g, ' ').split('\u0001').map(function (r) { return r.trim(); }).join('\n').trim();
+    }
     function readValue(el) {
         var t = typeOf(el);
         if (t === 'image') return el.getAttribute('src') || '';
         if (t === 'paragraphs') {
             var ps = [].slice.call(el.querySelectorAll('p'));
-            if (ps.length) return ps.map(function (p) { return norm(p.textContent); }).join('\n\n');
+            if (ps.length) return ps.map(leesTekst).join('\n\n');
         }
-        return norm(el.textContent);
+        return leesTekst(el);
     }
     function groupOf(el) {
         var s = el.closest('[data-section]');
@@ -262,30 +278,50 @@ admin pagina
             .catch(function () { return createImageBitmap(file); });
     }
 
-    function processImage(file) {
-        return toBitmap(file).then(function (bmp) {
-            var k = Math.min(1, MAX_IMAGE / Math.max(bmp.width, bmp.height));
-            var w = Math.round(bmp.width * k), hgt = Math.round(bmp.height * k);
-            var cv = document.createElement('canvas');
-            cv.width = w; cv.height = hgt;
-            var ctx = cv.getContext('2d');
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(0, 0, w, hgt);
-            ctx.drawImage(bmp, 0, 0, w, hgt);
-            return new Promise(function (res) { cv.toBlob(res, 'image/jpeg', 0.82); });
-        }).then(function (blob) {
+    // Tekent de foto op een bepaalde breedte en geeft een JPEG terug
+    function jpegVan(bmp, w, hgt) {
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = hgt;
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, hgt);
+        ctx.drawImage(bmp, 0, 0, w, hgt);
+        return new Promise(function (res) { cv.toBlob(res, 'image/jpeg', 0.82); }).then(function (blob) {
             return new Promise(function (res, rej) {
                 var fr = new FileReader();
                 fr.onload = function () { res({ blob: blob, base64: String(fr.result).split(',')[1] }); };
                 fr.onerror = rej;
                 fr.readAsDataURL(blob);
             });
+        });
+    }
+
+    // Maakt de foto zelf (max. MAX_IMAGE) plus twee kleinere versies (800 en 1200 breed),
+    // zodat de website op telefoons en kleine plekken de lichtste versie kan laden.
+    function processImage(file) {
+        var bmp;
+        return toBitmap(file).then(function (b) {
+            bmp = b;
+            var k = Math.min(1, MAX_IMAGE / Math.max(bmp.width, bmp.height));
+            return jpegVan(bmp, Math.round(bmp.width * k), Math.round(bmp.height * k));
+        }).then(function (groot) {
+            return Promise.all([800, 1200].map(function (breedte) {
+                var w = Math.min(breedte, bmp.width);
+                return jpegVan(bmp, w, Math.round(bmp.height * w / bmp.width));
+            })).then(function (kleine) { return { groot: groot, kleine: kleine }; });
         }).then(function (r) {
             var base = (file.name.replace(/\.[^.]+$/, '') || 'foto').toLowerCase()
                 .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
                 .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'foto';
-            var path = 'images/uploads/' + base + '-' + Date.now().toString(36) + '.jpg';
-            S.images[path] = { base64: r.base64, url: URL.createObjectURL(r.blob), uploaded: false };
+            var stam = 'images/uploads/' + base + '-' + Date.now().toString(36);
+            var path = stam + '.jpg';
+            S.images[path] = {
+                base64: r.groot.base64, url: URL.createObjectURL(r.groot.blob), uploaded: false,
+                extra: [
+                    { path: stam + '-800.jpg', base64: r.kleine[0].base64 },
+                    { path: stam + '-1200.jpg', base64: r.kleine[1].base64 }
+                ]
+            };
             return path;
         });
     }
@@ -298,11 +334,53 @@ admin pagina
     function widget(type, value, onChange) {
         var id = 'f' + (++uid);
         if (type === 'image') return photoWidget(value, onChange);
+        var vak;
         if (type === 'paragraphs') {
             var rows = Math.min(16, Math.max(4, Math.ceil(value.length / 70) + (value.match(/\n/g) || []).length));
-            return h('textarea', { id: id, rows: rows, value: value, oninput: function (e) { onChange(e.target.value); } });
+            vak = h('textarea', { id: id, rows: rows, value: value, oninput: function (e) { onChange(e.target.value); } });
+        } else {
+            // Gewone tekst: een vak dat meegroeit en waarin je met Enter een nieuwe regel kunt beginnen
+            vak = h('textarea', { id: id, rows: 1, class: 'kort', value: value, oninput: function (e) { groei(e.target); onChange(e.target.value); } });
+            setTimeout(function () { groei(vak); }, 0);
         }
-        return h('input', { id: id, type: 'text', value: value, oninput: function (e) { onChange(e.target.value); } });
+        return metVetKnop(vak);
+    }
+
+    // Vet maken: **woord**. De site maakt daar een vet woord van.
+    function maakVet(vak) {
+        var v = vak.value, a = vak.selectionStart, b = vak.selectionEnd, sel = v.slice(a, b);
+        if (a === b) {                                              // niets geselecteerd: zet ** ** neer, cursor ertussen
+            vak.value = v.slice(0, a) + '****' + v.slice(b);
+            vak.setSelectionRange(a + 2, a + 2);
+        } else if (sel.length >= 4 && sel.slice(0, 2) === '**' && sel.slice(-2) === '**') {   // al vet (inclusief **): weghalen
+            vak.value = v.slice(0, a) + sel.slice(2, -2) + v.slice(b);
+            vak.setSelectionRange(a, b - 4);
+        } else if (v.slice(a - 2, a) === '**' && v.slice(b, b + 2) === '**') {              // selectie staat tussen **: weghalen
+            vak.value = v.slice(0, a - 2) + sel + v.slice(b + 2);
+            vak.setSelectionRange(a - 2, b - 2);
+        } else {                                                    // vet maken
+            vak.value = v.slice(0, a) + '**' + sel + '**' + v.slice(b);
+            vak.setSelectionRange(a + 2, b + 2);
+        }
+        vak.dispatchEvent(new Event('input', { bubbles: true }));
+        vak.focus();
+    }
+
+    function metVetKnop(vak) {
+        vak.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'b' || e.key === 'B')) { e.preventDefault(); maakVet(vak); }
+        });
+        var knop = h('button', {
+            class: 'vet-knop', type: 'button', 'aria-label': 'Vet', title: 'Selecteer een woord en klik hier, of druk Ctrl+B',
+            onmousedown: function (e) { e.preventDefault(); },          // houdt de selectie in het vak
+            onclick: function () { maakVet(vak); }
+        }, h('b', {}, 'B'));
+        return h('div', { class: 'tekstvak' }, vak, knop);
+    }
+
+    function groei(vak) {
+        vak.style.height = 'auto';
+        vak.style.height = vak.scrollHeight + 2 + 'px';
     }
 
     function photoWidget(value, onChange) {
@@ -448,7 +526,11 @@ admin pagina
         var used = JSON.stringify(clean);
         var files = [{ path: CONTENT_FILE, text: JSON.stringify(clean, null, 2) + '\n' }];
         Object.keys(S.images).forEach(function (p) {
-            if (!S.images[p].uploaded && used.indexOf(p) !== -1) files.push({ path: p, base64: S.images[p].base64 });
+            var im = S.images[p];
+            if (!im.uploaded && used.indexOf(p) !== -1) {
+                files.push({ path: p, base64: im.base64 });
+                (im.extra || []).forEach(function (e) { files.push({ path: e.path, base64: e.base64 }); });
+            }
         });
         return gh.commit(files, 'Website bijgewerkt via beheerpagina').then(function () {
             files.forEach(function (f) { if (S.images[f.path]) S.images[f.path].uploaded = true; });
