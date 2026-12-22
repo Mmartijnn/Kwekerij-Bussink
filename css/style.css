@@ -507,3 +507,6 @@ main > .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: v
     .js .hero-photo:not(.foto-klaar), .js .banner:not(.foto-klaar), .js .rij-foto:not(.foto-klaar),
     .js .slide:not(.foto-klaar), .js .galerij-item:not(.foto-klaar) { animation: none; }
 }
+
+/* Tekst onder de titel op Home: ruimte tussen alinea's (lege regel), regels met Enter staan strak onder elkaar */
+.hero [data-type="paragraphs"] p + p { margin-top: .9em; } 
