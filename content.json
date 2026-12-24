@@ -13,56 +13,6 @@
     "home.ondertitel": "Op dit moment zijn wij gesloten, vanaf 13 januari staan wij weer graag voor u klaar.\n"
   },
   "lists": {
-    "winkel.assortiment": [
-      {
-        "tekst": "Azalea`s diverse kleuren"
-      },
-      {
-        "tekst": "Groene kamerplanten"
-      },
-      {
-        "tekst": "Bloeiende kamerplanten"
-      },
-      {
-        "tekst": "Hanging baskets met violen"
-      },
-      {
-        "tekst": "Violen"
-      },
-      {
-        "tekst": "Herfstbloeiers"
-      },
-      {
-        "tekst": "Wandhangers"
-      },
-      {
-        "tekst": "Vaste planten actie"
-      },
-      {
-        "tekst": "Deco artikelen"
-      },
-      {
-        "tekst": "Heesters / struiken (groot assortiment)"
-      },
-      {
-        "tekst": "Diverse potgronden"
-      },
-      {
-        "tekst": "Diverse meststoffen"
-      },
-      {
-        "tekst": "Cadeaubonnen van Kwekerij Bussink"
-      },
-      {
-        "tekst": "Grote collectie outdoor potterie"
-      },
-      {
-        "tekst": "Diverse leuke acties, zie ook de spaarkaarten actie"
-      },
-      {
-        "tekst": "Spaaractie: voor gratis hanging basket (onbeperkt geldig)"
-      }
-    ],
     "advies.items": [
       {
         "foto": "images/uploads/20260423-122645-mwqpgy2t.jpg",
@@ -247,6 +197,62 @@
       },
       {
         "tekst": "Zaterdag 2e kerstdag gesloten"
+      }
+    ],
+    "winkel.assortiment": [
+      {
+        "tekst": "Bloeiende kamerplanten"
+      },
+      {
+        "tekst": "Groene kamerplanten"
+      },
+      {
+        "tekst": "Deco artikelen"
+      },
+      {
+        "tekst": "Grote collectie indoor potterie"
+      },
+      {
+        "tekst": "Manden in zowel riet als zink"
+      },
+      {
+        "tekst": "Wandhangers"
+      },
+      {
+        "tekst": "Azalea`s"
+      },
+      {
+        "tekst": "Voorjaarsbloeiers"
+      },
+      {
+        "tekst": "Violen"
+      },
+      {
+        "tekst": "Vaste planten actie"
+      },
+      {
+        "tekst": "Hanging baskets"
+      },
+      {
+        "tekst": "Heesters / struiken (groot assortiment)"
+      },
+      {
+        "tekst": "Diverse potgronden"
+      },
+      {
+        "tekst": "Diverse meststoffen"
+      },
+      {
+        "tekst": "Cadeaubonnen van Kwekerij Bussink"
+      },
+      {
+        "tekst": "Grote collectie outdoor potterie"
+      },
+      {
+        "tekst": "Diverse leuke acties, zie ook de spaarkaarten actie"
+      },
+      {
+        "tekst": "Spaaractie: voor gratis hanging basket (onbeperkt geldig)"
       }
     ]
   }
